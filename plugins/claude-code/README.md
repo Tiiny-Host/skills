@@ -28,7 +28,7 @@ Ask in plain words, for example:
 | `.claude-plugin/plugin.json` | The plugin's name, description, author and icon |
 | `.mcp.json` | The address of the Tiiny Host server: `https://mcp.tiiny.host/oauth` |
 | `skills/tiiny-host/SKILL.md` | Publishing instructions for Claude |
-| `assets/logo.png` | The Tiiny Host icon |
+| assets/logo.png | The Tiiny Host icon |
 | `LICENSE` | MIT |
 
 ## Network and credentials
