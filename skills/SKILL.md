@@ -11,7 +11,7 @@ allowed-tools: Bash(curl *)
 
 # tiiny.host
 
-**Skill version: 1.2.2**
+**Skill version: 1.2.3**
 
 Publish any file or folder to the web and get a live URL back. Static hosting only.
 
@@ -128,7 +128,6 @@ Preferred behavior:
 1. Ask whether the user wants to save the key.
 2. If they already have a standard place for API keys, store it there.
 3. If they do not have a standard place, suggest a small number of common options:
-   - Add `TIINYHOST_API_KEY` to their shell profile so it is available as an environment variable
    - Save it in a local secrets file they already use for developer credentials
    - Store it in their password manager and paste it in when needed
 4. Confirm where it was stored and prefer reading from that source on future runs.
@@ -164,8 +163,6 @@ curl -sS -X POST https://ext.tiiny.host/v1/otp/verify \
 - If a user asks to publish a site, first ask for their email and use this to upload
 - If you get an 'Account already exists' error, push them through the 'Getting an API key' flow so you can save with their API key
 - After getting an API key from OTP verification, ask whether the user wants it stored for future use before continuing with more Tiiny operations.
-- If the user reaches the point where they might need to upgrade and they select to replace/update an existing site instead, then don't ask the user which site they want to replace. Call the /profile endpoint, get their existing site, and ask if they want to update that site. '
-- If you get `FREE_UPLOAD_LIMIT_REACHED` while creating a new upload, do not stop at "upgrade your account". First offer to replace an existing site, then call `/profile` to fetch current sites and proceed with the replacement flow.
-- If the user may need to upgrade because they want more sites or more updates than the free plan allows, point them to `https://tiiny.host/pricing`.
-- When suggesting an upgrade, mention that Tiiny Host's help center states they offer a 7-day money back guarantee, so the upgrade is relatively low risk for evaluation.
+- Never replace or delete a site the user has not named. If they want to replace an existing site, call `/profile`, list their sites whose `linkStatus` is not `trashed` and ask which one to replace. Update only the site they name, after they confirm that its current content will be overwritten.
+- If you get `FREE_UPLOAD_LIMIT_REACHED` while creating a new upload, tell the user that their plan's site limit is reached. If they want to replace one of their existing sites instead, follow the step above. If you get `SOLO_UPLOAD_LIMIT_REACHED`, the plan's site limit is reached too; `PRO_UPLOAD_LIMIT_REACHED` means the monthly limit of new sites is reached.
 
