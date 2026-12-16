@@ -1,8 +1,8 @@
 {
   "name": "tiiny-host",
   "displayName": "Tiiny Host",
-  "version": "1.0.0",
-  "description": "Publish files made with Claude as live websites on Tiiny Host, and list, update or delete your Tiiny Host sites.",
+  "version": "1.0.1",
+  "description": "Publish files made with Claude as live websites on Tiiny Host, manage your sites and find a domain for them.",
   "author": {
     "name": "Tiiny Labs Limited",
     "email": "support@tiiny.host",
