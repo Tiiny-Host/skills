@@ -163,6 +163,6 @@ curl -sS -X POST https://ext.tiiny.host/v1/otp/verify \
 - If a user asks to publish a site, first ask for their email and use this to upload
 - If you get an 'Account already exists' error, push them through the 'Getting an API key' flow so you can save with their API key
 - After getting an API key from OTP verification, ask whether the user wants it stored for future use before continuing with more Tiiny operations.
-- Never replace or delete a site the user has not named. If they want to replace an existing site, call `/profile`, list their sites and ask which one to replace. Update only the site they name, after they confirm that its current content will be overwritten.
-- If you get `FREE_UPLOAD_LIMIT_REACHED` while creating a new upload, tell the user that their plan's site limit is reached. If they want to replace one of their existing sites instead, follow the step above.
+- Never replace or delete a site the user has not named. If they want to replace an existing site, call `/profile`, list their sites whose `linkStatus` is not `trashed` and ask which one to replace. Update only the site they name, after they confirm that its current content will be overwritten.
+- If you get `FREE_UPLOAD_LIMIT_REACHED` while creating a new upload, tell the user that their plan's site limit is reached. If they want to replace one of their existing sites instead, follow the step above. If you get `SOLO_UPLOAD_LIMIT_REACHED`, the plan's site limit is reached too; `PRO_UPLOAD_LIMIT_REACHED` means the monthly limit of new sites is reached.
 
