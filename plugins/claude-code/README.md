@@ -1,42 +1,30 @@
-# Tiiny Host plugin for Claude Code
+# Tiiny Host for Claude
 
-Adds Tiiny Host to Claude Code, Anthropic's coding agent. Ask Claude to put a page online and get a live link on tiiny.site, or to delete one of your sites. The plugin connects Claude to the Tiiny Host MCP server, which gives it four tools: `publish_site`, `list_sites`, `update_site` and `delete_site`.
+Publish what you make with Claude as a live website on Tiiny Host. Ask Claude to put an HTML page, a PDF, an image or a ZIP of a static site online, and get a public link to share. Claude can also show your sites, replace a site with a new version, delete a site, and help you find a domain name.
 
-## Install
+## What Claude can do with it
 
-```bash
-claude plugin install tiiny-host --marketplace Tiiny-Host/skills
-```
-
-The plugin then shows in `/plugin`, and its server in `/mcp`.
+- Publish a file as a new public site and give you its link.
+- List the sites of your Tiiny Host account.
+- Replace all files of one of your sites with a new file.
+- Delete one of your sites with all its files.
+- Search domain names you can buy, with their first-year and renewal prices.
+- Check whether one domain is available and what it costs.
+- Give you a link to your Tiiny Host dashboard, where you complete the purchase of a domain yourself. The plugin itself charges nothing.
 
 ## Sign in
 
-Before the first use, open `/mcp` in Claude Code, select the Tiiny Host server, authenticate and sign in with your Tiiny Host account in the browser. No API key is needed.
+You sign in once with your Tiiny Host account, free or paid, in your browser, and allow Claude access. Claude reaches only the sites of the account you signed in with.
 
-## Use
-
-Ask in plain words, for example:
+## Examples
 
 - "Make a one-page site for my bakery and publish it on Tiiny Host."
-- "Delete mysite.tiiny.site from Tiiny Host."
+- "Which sites do I have on Tiiny Host?"
+- "Find a domain for my bakery Sunny Crumbs and tell me the price."
+- "Delete my test site on Tiiny Host."
 
-## What it contains
+## What it contains and where it connects
 
-| File | Purpose |
-|---|---|
-| `.claude-plugin/plugin.json` | The plugin's name, description, author and icon |
-| `.mcp.json` | The address of the Tiiny Host server: `https://mcp.tiiny.host/oauth` |
-| `skills/tiiny-host/SKILL.md` | Publishing instructions for Claude |
-| assets/logo.png | The Tiiny Host icon |
-| `LICENSE` | MIT |
+The plugin holds one skill with publishing instructions and the Tiiny Host server it connects to. It runs no code on your computer. Claude talks only to Tiiny Host: to its MCP server, and to its sign-in server while you sign in. Files you publish become public websites: anyone with the link can open them. If your plan does not cover a site, it is published in preview mode and removed after about an hour.
 
-## Network and credentials
-
-The plugin contains no scripts, executables or hooks. Claude connects to `https://mcp.tiiny.host/oauth`, the Tiiny Host MCP server, signed in as you, and can only reach sites owned by your Tiiny Host account. To sign you in, Claude also connects to `https://api.tiiny.host`, the sign-in server that the MCP server names: there it registers as a client and gets its access token, while you sign in and allow access on tiiny.host in your browser. Files you ask to publish become public websites on tiiny.site; each publish sends one file of up to 15 MB. The plugin asks for no keys.
-
-Privacy policy: https://tiiny.host/privacypolicy.html
-
-Terms of service: https://tiiny.host/termsofservice.html
-
-Support: support@tiiny.host
+The website, the privacy policy and the support contact are in the listing's links.
