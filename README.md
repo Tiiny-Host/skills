@@ -70,7 +70,7 @@ The plugins connect the agent to the Tiiny Host MCP server at `https://mcp.tiiny
 
 ## Other ways to use Tiiny Host with AI
 
-- **MCP server with email sign-in** at `https://mcp.tiiny.host`, for clients without OAuth: the user signs in with a code sent to their email, through the tools `request_otp` and `verify_otp`, and gets the same four tools.
+- **MCP server with email sign-in** at `https://mcp.tiiny.host`, for clients without OAuth: the user signs in with a code sent to their email, through the tools `request_otp` and `verify_otp`, and gets the same seven tools.
 - **API**: [tiiny.host/docs](https://tiiny.host/docs/) - upload, update, delete and list sites. The skill uses it.
 - **Chrome extensions**: [Tiiny Labs Limited in the Chrome Web Store](https://chromewebstore.google.com/publisher/tiiny-labs-limited/u1f4450f98f72da9912e9bce021b88055).
 
