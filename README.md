@@ -14,12 +14,15 @@ Tiiny Host runs a remote MCP server at `https://mcp.tiiny.host/oauth` (Streamabl
 
 | Tool | What it does |
 |---|---|
-| `publish_site` | Publishes one file - an HTML page, a PDF, an image or a ZIP of a static site - as a new public site and returns its link |
-| `list_sites` | Lists the sites of your Tiiny Host account with their creation dates, the number of sites and your plan's site limit |
-| `update_site` | Replaces all files of one of your sites with a new file; the link stays the same |
-| `delete_site` | Deletes one of your sites with all its files |
+| `publish_site` | Publishes one file (an HTML page, a PDF, an image or a ZIP of a static site) as a new public site and returns its link |
+| `list_sites` | Lists your sites with their creation dates and the number of sites |
+| `update_site` | Replaces all files of one of your sites with a new file |
+| `delete_site` | Permanently deletes one of your sites with all its files |
+| `search_domains` | Searches domain names you can buy, by keyword or full name, with first-year and renewal prices |
+| `get_domain_price` | Checks whether one domain can be bought, and its first-year and renewal price |
+| `start_domain_purchase` | Returns a link to your Tiiny Host dashboard where you complete the purchase of a domain; the tool itself charges nothing |
 
-The server only reaches sites owned by the account you sign in with. Plans have a site limit and a file size limit: over a limit, a new site stays live for one hour in preview mode.
+The assistant reaches only the sites of the account you sign in with. Published files are public: anyone with the link can open them. If your plan does not cover a site, it is published in preview mode and removed after about an hour.
 
 ### How to set it up
 
@@ -46,6 +49,7 @@ Ask your agent in plain words, for example:
 - "What sites do I have on Tiiny Host?"
 - "Change my Opening soon page on Tiiny Host to say we're open now."
 - "Take down the test page I published on Tiiny Host."
+- "Is sunnycrumbs.com available, and how much is it?"
 
 The agent replies with the live `https://<name>.tiiny.site` link.
 
