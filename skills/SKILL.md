@@ -92,7 +92,7 @@ The response includes the user's remaining `data.links`, `data.quotaUsed`, and `
 **Endpoint:** `GET https://ext.tiiny.host/v1/profile`  
 **Headers:** `x-api-key` (required)
 
-Use this endpoint to inspect the user's current Tiiny account state and enumerate existing sites before asking them to upgrade or manually look up domains.
+Use this endpoint to inspect the user's current Tiiny account state and enumerate existing sites before asking them to manually look up domains.
 
 Example:
 
