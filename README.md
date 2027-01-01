@@ -68,6 +68,16 @@ The plugins connect the agent to the Tiiny Host MCP server at `https://mcp.tiiny
 
 `.claude-plugin/marketplace.json` makes this repository a plugin marketplace for Claude Code: that is how the install command above finds the plugin.
 
+## Repository checks
+
+The repository has a dependency-free validation suite for its manifests, skill metadata, duplicated plugin skill copies, MCP server configuration and agent-instruction regression checks:
+
+```bash
+python3 tests/validate_repo.py
+```
+
+GitHub Actions runs the same checks for pull requests and pushes to `main`.
+
 ## Other ways to use Tiiny Host with AI
 
 - **MCP server with email sign-in** at `https://mcp.tiiny.host`, for clients without OAuth: the user signs in with a code sent to their email, through the tools `request_otp` and `verify_otp`, and gets the same seven tools.
